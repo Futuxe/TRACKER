@@ -10,9 +10,12 @@ Gpu-cpu phone notify when prices drop to desire one's trought Pushbullet
   
   ```
  ``` bash
-    npm install
+  npm install
  ```
-
+# change token's
+```python
+PUSHBULLET_TOKEN=
+```
 ## Usage
 
 ```js
