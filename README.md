@@ -1,67 +1,51 @@
-# Price cheker        
+# Price Checker
 
-Gpu-cpu phone notify when prices drop to desire one's trought Pushbullet
+A scheduled price tracker that checks GPU and CPU prices and sends notifications to your phone through Pushbullet when prices reach your target.
 
-## Installation  
+## Features
 
+- Checks prices once a day using GitHub Actions
+- Can be run manually from the Actions tab
+- Sends notifications through Pushbullet
+- Runs separate scripts for price tracking and lowest-price checks
 
+## Requirements
 
-  ```bash
-  Fork >> PRIVATE >> forkedrepo.
-  
-  ```
- ```bash
- name: Daily Price Check
+- A GitHub repository
+- A Pushbullet account and access token
+- The scripts `gpu_cpu_tracker.py` and `gpu_cpu_lowest_price.py`
+- Python 3.11
 
-on:
-  schedule:
-    - cron: '0 8 * * *'  # Codziennie o 8:00 UTC
-  workflow_dispatch:
+## Setup
 
-jobs:
-  tracker:
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v3
-      - name: Set up Python
-        uses: actions/setup-python@v4
-        with:
-          python-version: 3.11
-      - name: Install dependencies
-        run: pip install requests beautifulsoup4 pushbullet.py
-      - name: Run tracker
-        env:
-          PUSHBULLET_TOKEN: ${{ secrets.PUSHBULLET_TOKEN }}
-        run: python gpu_cpu_tracker.py
+1. Fork this repository. If you want to keep your code private, make the fork private if GitHub allows it for your account and repository.
+2. In your repository, open **Settings → Secrets and variables → Actions**.
+3. Add a repository secret named `PUSHBULLET_TOKEN` and set its value to your Pushbullet access token.
+4. Save the workflow file under `.github/workflows/` and make sure both Python scripts are in the repository root.
 
-  lowest-price-check:
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v3
-      - name: Set up Python
-        uses: actions/setup-python@v4
-        with:
-          python-version: 3.11
-      - name: Install dependencies
-        run: pip install requests beautifulsoup4 pushbullet.py
-      - name: Run lowest price check
-        env:
-          PUSHBULLET_TOKEN: ${{ secrets.PUSHBULLET_TOKEN }}
-        run: python gpu_cpu_lowest_price.py
-  
- ```
-# change token's
-```python
-PUSHBULLET_TOKEN=
-```
-## Usage
+**Keep your token secret.** Don’t paste it into the code or commit it to the repository.
 
-```js
-import { doThing } from 'project-name'
+## Schedule
 
-doThing('hello')
-// => 'HELLO'
-```
+The workflow is scheduled to run daily at **08:00 UTC**. You can also start it manually from **Actions → Daily Price Check → Run workflow**.
+
+## How It Works
+
+The workflow installs the required Python packages, then runs:
+
+- `gpu_cpu_tracker.py`
+- `gpu_cpu_lowest_price.py`
+
+Both scripts receive the Pushbullet token through the `PUSHBULLET_TOKEN` environment variable.
+
+## Dependencies
+
+The workflow installs these packages automatically:
+
+- `requests`
+- `beautifulsoup4`
+- `pushbullet.py`
 
 ## License
-MIT
+
+This project is licensed under the MIT License. See the `LICENSE` file for details.
