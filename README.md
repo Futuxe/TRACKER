@@ -1,6 +1,6 @@
 # Price cheker        
 
-Gpu-cpu phone notify when prices drop to desire one's
+Gpu-cpu phone notify when prices drop to desire one's trought Pushbullet
 
 ## Installation
 
