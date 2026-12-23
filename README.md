@@ -4,9 +4,14 @@ Gpu-cpu phone notify when prices drop to desire one's trought Pushbullet
 
 ## Installation
 
-```bash
-npm install project-name
-```
+  ```bash
+  git clone https://github.com/futuxe/TRACKER/
+  cd papermark
+  
+  ```
+ ``` bash
+    npm install
+ ```
 
 ## Usage
 
